@@ -120,6 +120,26 @@
 }
 .section-heading { font-size: clamp(2.2rem, 4vw, 3.5rem); margin-bottom: 2.5rem; }
 
+/* ── SCENE ROWS ── */
+.scene-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+.scene-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+}
+/* flex-grow = aspect ratio, so every item in a row ends up the same height */
+.pixel-item.scene-item {
+  --ratio: calc(var(--w) / var(--h));
+  flex: var(--ratio) 1 0;
+  aspect-ratio: var(--w) / var(--h);
+  max-width: calc(var(--ratio) * 85vh);
+}
+
 /* ── PIXEL ART GRID ── */
 .pixel-grid {
   display: grid;
@@ -366,6 +386,8 @@
   .pixel-item.px-large,
   .pixel-item.px-6x1,
   .pixel-item.px-6x2 { grid-column: span 3; }
+  .scene-row { flex-direction: column; }
+  .pixel-item.scene-item { flex: none; width: 100%; max-width: none; }
   .about-strip { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
   footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
 }
@@ -440,6 +462,212 @@ footer { border-top: 1px solid rgba(255,255,255,0.06); }
 <section class="gallery-section">
   <p class="section-label reveal">Gallery</p>
   <h2 class="section-heading reveal">Every Pixel<br><span>Intentional</span></h2>
+
+  <div class="scene-rows">
+
+    <div class="scene-row">
+      <div class="pixel-item scene-item px-theme reveal" style="--w: 480; --h: 270;" data-category="environment animation">
+        <img src="images/pixelart/Neon%20City%20480x270.gif" alt="Neon City">
+        <div class="px-overlay">
+          <span class="px-tag">Animation</span>
+          <p class="px-title">Neon City</p>
+          <div class="px-meta">
+            <div class="px-stat">
+              <span class="px-stat-value">Isometric</span>
+              <span class="px-stat-label">Style</span>
+            </div>
+            <div class="px-stat">
+              <span class="px-stat-value">480×270</span>
+              <span class="px-stat-label">Resolution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-row">
+      <div class="pixel-item scene-item px-theme reveal" style="--w: 384; --h: 216;" data-category="environment animation">
+        <img src="images/pixelart/Forest%20Ruins%20384x216.gif" alt="Forest Ruins">
+        <div class="px-overlay">
+          <span class="px-tag">Animation</span>
+          <p class="px-title">Forest Ruins</p>
+          <div class="px-meta">
+            <div class="px-stat">
+              <span class="px-stat-value">16-bit</span>
+              <span class="px-stat-label">Style</span>
+            </div>
+            <div class="px-stat">
+              <span class="px-stat-value">384×216</span>
+              <span class="px-stat-label">Resolution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pixel-item scene-item px-theme reveal" style="--w: 384; --h: 216;" data-category="environment animation">
+        <img src="images/pixelart/Lakeside%20Blue%20Hour%20384x216.gif" alt="Lakeside Blue Hour">
+        <div class="px-overlay">
+          <span class="px-tag">Animation</span>
+          <p class="px-title">Lakeside Blue Hour</p>
+          <div class="px-meta">
+            <div class="px-stat">
+              <span class="px-stat-value">Modern</span>
+              <span class="px-stat-label">Style</span>
+            </div>
+            <div class="px-stat">
+              <span class="px-stat-value">384×216</span>
+              <span class="px-stat-label">Resolution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-row">
+      <div class="pixel-item scene-item px-theme reveal" style="--w: 216; --h: 384;" data-category="environment animation">
+        <img src="images/pixelart/Sunset%20Cumulus%20216x384.gif" alt="Sunset Cumulus">
+        <div class="px-overlay">
+          <span class="px-tag">Animation</span>
+          <p class="px-title">Sunset Cumulus</p>
+          <div class="px-meta">
+            <div class="px-stat">
+              <span class="px-stat-value">Modern</span>
+              <span class="px-stat-label">Style</span>
+            </div>
+            <div class="px-stat">
+              <span class="px-stat-value">216×384</span>
+              <span class="px-stat-label">Resolution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pixel-item scene-item px-theme reveal" style="--w: 320; --h: 180;" data-category="environment animation">
+        <img src="images/pixelart/Autumn%20Village%20320x180.gif" alt="Autumn Village">
+        <div class="px-overlay">
+          <span class="px-tag">Animation</span>
+          <p class="px-title">Autumn Village</p>
+          <div class="px-meta">
+            <div class="px-stat">
+              <span class="px-stat-value">16-bit</span>
+              <span class="px-stat-label">Style</span>
+            </div>
+            <div class="px-stat">
+              <span class="px-stat-value">320×180</span>
+              <span class="px-stat-label">Resolution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pixel-item scene-item px-theme reveal" style="--w: 216; --h: 384;" data-category="environment">
+        <img src="images/pixelart/Lighthouse%20216x384.png" alt="Lighthouse">
+        <div class="px-overlay">
+          <span class="px-tag">Environment</span>
+          <p class="px-title">Lighthouse</p>
+          <div class="px-meta">
+            <div class="px-stat">
+              <span class="px-stat-value">Atmospheric</span>
+              <span class="px-stat-label">Style</span>
+            </div>
+            <div class="px-stat">
+              <span class="px-stat-value">216×384</span>
+              <span class="px-stat-label">Resolution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-row">
+      <div class="pixel-item scene-item px-theme reveal" style="--w: 320; --h: 224;" data-category="environment animation">
+        <img src="images/pixelart/Sky%20Raid%20320x224.gif" alt="Sky Raid">
+        <div class="px-overlay">
+          <span class="px-tag">Animation</span>
+          <p class="px-title">Sky Raid</p>
+          <div class="px-meta">
+            <div class="px-stat">
+              <span class="px-stat-value">Genesis</span>
+              <span class="px-stat-label">Style</span>
+            </div>
+            <div class="px-stat">
+              <span class="px-stat-value">320×224</span>
+              <span class="px-stat-label">Resolution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pixel-item scene-item px-theme reveal" style="--w: 384; --h: 216;" data-category="environment">
+        <img src="images/pixelart/Misty%20Forest%20384x216.png" alt="Misty Forest">
+        <div class="px-overlay">
+          <span class="px-tag">Environment</span>
+          <p class="px-title">Misty Forest</p>
+          <div class="px-meta">
+            <div class="px-stat">
+              <span class="px-stat-value">Atmospheric</span>
+              <span class="px-stat-label">Style</span>
+            </div>
+            <div class="px-stat">
+              <span class="px-stat-value">384×216</span>
+              <span class="px-stat-label">Resolution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-row">
+      <div class="pixel-item scene-item px-theme reveal" style="--w: 160; --h: 192;" data-category="environment animation">
+        <img src="images/pixelart/Desert%20Dusk%20160x192.gif" alt="Desert Dusk">
+        <div class="px-overlay">
+          <span class="px-tag">Animation</span>
+          <p class="px-title">Desert Dusk</p>
+          <div class="px-meta">
+            <div class="px-stat">
+              <span class="px-stat-value">Atari 2600</span>
+              <span class="px-stat-label">Style</span>
+            </div>
+            <div class="px-stat">
+              <span class="px-stat-value">160×192</span>
+              <span class="px-stat-label">Resolution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pixel-item scene-item px-theme reveal" style="--w: 160; --h: 144;" data-category="environment animation">
+        <img src="images/pixelart/Mushroom%20Forest%20160x144.gif" alt="Mushroom Forest">
+        <div class="px-overlay">
+          <span class="px-tag">Animation</span>
+          <p class="px-title">Mushroom Forest</p>
+          <div class="px-meta">
+            <div class="px-stat">
+              <span class="px-stat-value">Game Boy</span>
+              <span class="px-stat-label">Style</span>
+            </div>
+            <div class="px-stat">
+              <span class="px-stat-value">160×144</span>
+              <span class="px-stat-label">Resolution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pixel-item scene-item px-theme reveal" style="--w: 160; --h: 192;" data-category="environment">
+        <img src="images/pixelart/Moon%20Lander%20160x192.png" alt="Moon Lander">
+        <div class="px-overlay">
+          <span class="px-tag">Environment</span>
+          <p class="px-title">Moon Lander</p>
+          <div class="px-meta">
+            <div class="px-stat">
+              <span class="px-stat-value">Atari 2600</span>
+              <span class="px-stat-label">Style</span>
+            </div>
+            <div class="px-stat">
+              <span class="px-stat-value">160×192</span>
+              <span class="px-stat-label">Resolution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
 
   <div class="pixel-grid">
 
@@ -831,6 +1059,7 @@ reveals.forEach(el => obs.observe(el));
 // Filter
 const filterBtns = document.querySelectorAll('.filter-btn');
 const items = document.querySelectorAll('.pixel-item');
+const sceneRows = document.querySelectorAll('.scene-row');
 
 filterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
@@ -839,11 +1068,15 @@ filterBtns.forEach(btn => {
 
     const filter = btn.dataset.filter;
     items.forEach(item => {
-      if (filter === 'all' || item.dataset.category === filter) {
+      if (filter === 'all' || item.dataset.category.split(' ').includes(filter)) {
         item.style.display = '';
       } else {
         item.style.display = 'none';
       }
+    });
+    sceneRows.forEach(row => {
+      const hasVisible = [...row.children].some(item => item.style.display !== 'none');
+      row.style.display = hasVisible ? '' : 'none';
     });
   });
 });
