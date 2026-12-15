@@ -358,6 +358,49 @@ section { padding: 5rem 3rem; }
 .media-item:hover .media-play-btn { background: var(--orange-light); }
 .media-item.video-embed { cursor: default; }
 
+/* Video thumbnail: white circle + orange play icon, opens the video modal */
+.project-images-panel .media-item.video-item {
+  height: auto;
+  aspect-ratio: 920 / 344;
+  cursor: pointer;
+}
+.video-item img { object-position: 50% 20%; }
+.video-item .media-play-btn {
+  width: 64px; height: 64px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.35);
+  transition: transform 0.2s;
+}
+.video-item .media-play-btn svg { width: 24px; height: 24px; margin-left: 4px; fill: var(--orange); }
+.media-item.video-item:hover .media-play-btn { background: #fff; transform: translate(-50%, -50%) scale(1.1); }
+.video-item:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+
+/* ── VIDEO MODAL ── */
+#video-modal {
+  position: fixed; inset: 0;
+  z-index: 10000;
+  background: rgba(17,16,16,0.92);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+#video-modal.open { opacity: 1; visibility: visible; }
+#video-modal video {
+  max-width: min(1280px, 92vw);
+  max-height: 86vh;
+  background: #000;
+  border-radius: 10px;
+  box-shadow: 0 28px 64px rgba(0,0,0,0.6);
+}
+#video-modal-close {
+  position: absolute; top: 1.2rem; right: 1.6rem;
+  background: none; border: none;
+  color: #fff; font-size: 2.4rem; line-height: 1;
+  cursor: pointer;
+  opacity: 0.8;
+}
+#video-modal-close:hover { opacity: 1; color: var(--orange-light); }
+
 /* ── ABOUT ── */
 #about {
   background: var(--ink);
@@ -698,11 +741,14 @@ section { padding: 5rem 3rem; }
       </div>
     </div>
     <div class="project-images-panel">
-      <div class="media-item"><img src="images/WhackyGame01.png" alt="Whacky Game screenshot"></div>
-      <div class="media-item"><img src="images/WhackyGame02.png" alt="Whacky Game gameplay"></div>
-      <div class="media-item"><img src="images/WhackyGame03.png" alt="Whacky Game multiplayer"></div>
-      <div class="media-item"><img src="images/WhackyGame04.png" alt="Whacky Game characters"></div>
-      <div class="media-item"><img src="images/WhackyGame05.png" alt="Whacky Game characters"></div>
+      <div class="media-item video-item" data-video="videos/WhackyGameTrailer.mp4" role="button" tabindex="0" aria-label="Play Whacky Game trailer">
+        <img src="images/WhackyGameTrailerThumb.png" alt="Whacky Game trailer thumbnail">
+        <div class="media-play-btn"><svg viewBox="0 0 24 24"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg></div>
+      </div>
+      <div class="media-item"><img src="images/WhackyGame01.jpg" alt="Whacky Game tanks at the container yard"></div>
+      <div class="media-item"><img src="images/WhackyGame02.jpg" alt="Whacky Game big slash hitting a tank"></div>
+      <div class="media-item"><img src="images/WhackyGame03.jpg" alt="Whacky Game two spoons clashing"></div>
+      <div class="media-item"><img src="images/WhackyGame04.jpg" alt="Whacky Game skill tree"></div>
     </div>
   </div>
 
@@ -804,6 +850,12 @@ section { padding: 5rem 3rem; }
 <!-- CURSOR OVERLAY (fixed, pointer-events:none — zero layout impact) -->
 <div id="img-overlay"><img id="img-overlay-img" src="" alt=""></div>
 
+<!-- VIDEO MODAL -->
+<div id="video-modal" aria-hidden="true">
+  <button id="video-modal-close" aria-label="Close video">&times;</button>
+  <video controls playsinline preload="none"></video>
+</div>
+
 <script>
 /* ── Scroll reveal ── */
 const reveals = document.querySelectorAll('.reveal');
@@ -854,7 +906,7 @@ window.addEventListener('scroll', () => {
 
 document.querySelectorAll('.media-item').forEach(item => {
   const img = item.querySelector('img');
-  if (!img) return;   // skip iframe / placeholder cells
+  if (!img || item.classList.contains('video-item')) return;   // skip iframe / placeholder / video cells
 
   item.addEventListener('mouseenter', () => {
     activeItem = item;
@@ -882,6 +934,35 @@ document.querySelectorAll('.media-item').forEach(item => {
     overlay.classList.remove('show');
   });
 });
+
+/* ── Video modal ── */
+const videoModal = document.getElementById('video-modal');
+const modalVideo = videoModal.querySelector('video');
+
+function openVideo(src) {
+  modalVideo.src = src;
+  videoModal.classList.add('open');
+  videoModal.setAttribute('aria-hidden', 'false');
+  modalVideo.play();
+}
+
+function closeVideo() {
+  modalVideo.pause();
+  modalVideo.removeAttribute('src');
+  modalVideo.load();
+  videoModal.classList.remove('open');
+  videoModal.setAttribute('aria-hidden', 'true');
+}
+
+document.querySelectorAll('.video-item').forEach(item => {
+  item.addEventListener('click', () => openVideo(item.dataset.video));
+  item.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVideo(item.dataset.video); }
+  });
+});
+
+videoModal.addEventListener('click', (e) => { if (e.target !== modalVideo) closeVideo(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && videoModal.classList.contains('open')) closeVideo(); });
 </script>
 </body>
 </html>
